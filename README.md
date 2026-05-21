@@ -43,7 +43,8 @@ This application helps users manage projects, organize tasks, track progress, an
 🔗 https://github.com/amisha8o/CodeAlpha_ProjectManagementTool
 
 📸 Project Preview
-<img width="1208" height="222" alt="image" src="https://github.com/user-attachments/assets/cc63070d-36bc-4f0b-8347-8ac936e01920" />
+<img width="1155" height="168" alt="image" src="https://github.com/user-attachments/assets/c3610701-a863-4cec-a262-5d520f9f662f" />
+
 
 
 ### 🎯 Learning Outcomes
