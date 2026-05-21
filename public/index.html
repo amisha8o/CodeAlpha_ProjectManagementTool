@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeAlpha Project Manager</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f5f7; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; background: white; padding: 15px 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .board { display: flex; gap: 20px; flex-wrap: wrap; }
+        .project-card { background: #ebecf0; width: 280px; padding: 15px; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+        .project-card h3 { margin-top: 0; font-size: 16px; color: #172b4d; }
+        .task { background: white; padding: 10px; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-bottom: 10px; font-size: 14px; }
+        input[type="text"] { width: calc(100% - 20px); padding: 8px; margin-bottom: 10px; border: 1px solid #dfe1e6; border-radius: 4px; }
+        button { background-color: #0079bf; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; width: 100%; font-weight: bold; }
+        button:hover { background-color: #026aa7; }
+        .add-project-btn { width: auto; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>📊 Project Management Board</h2>
+        <div>
+            <input type="text" id="newProjectName" placeholder="New Project Name..." style="width: 200px; margin-bottom: 0;">
+            <button class="add-project-btn" onclick="createProject()">+ Add Project</button>
+        </div>
+    </div>
+
+    <div class="board" id="board">
+        </div>
+</div>
+
+<script>
+    async function loadProjects() {
+        const res = await fetch('/api/projects');
+        const projects = await res.json();
+        const board = document.getElementById('board');
+        board.innerHTML = '';
+        
+        projects.forEach(project => {
+            let tasksHtml = '';
+            project.tasks.forEach(task => {
+                tasksHtml += `<div class="task">${task}</div>`;
+            });
+
+            board.innerHTML += `
+                <div class="project-card">
+                    <h3>${project.name}</h3>
+                    <div id="tasks-${project.id}">
+                        ${tasksHtml}
+                    </div>
+                    <input type="text" id="taskInput-${project.id}" placeholder="Add a task...">
+                    <button onclick="addTask(${project.id})">Add Task</button>
+                </div>
+            `;
+        });
+    }
+
+    async function createProject() {
+        const name = document.getElementById('newProjectName').value;
+        if (!name) return;
+
+        await fetch('/api/projects', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name })
+        });
+        
+        document.getElementById('newProjectName').value = '';
+        loadProjects();
+    }
+
+    async function addTask(projectId) {
+        const task = document.getElementById(`taskInput-${projectId}`).value;
+        if (!task) return;
+
+        await fetch(`/api/projects/${projectId}/tasks`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ task })
+        });
+        
+        loadProjects();
+    }
+
+    // Load projects immediately when the page opens
+    loadProjects();
+</script>
+
+</body>
+</html>
