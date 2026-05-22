@@ -62,15 +62,38 @@ Notifications System
 Dark Mode
 Authentication System
 
-### ⚙️ Installation & Setup
-### 1️⃣ Clone Repository
-git clone https://github.com/amisha8o/CodeAlpha_ProjectManagementTool.git
-### 2️⃣ Navigate to Project Folder
-cd CodeAlpha_ProjectManagementTool
-### 3️⃣ Install Dependencies
+# ▶️ How to Run the Project
+
+## 🔹 Run Using Terminal / CMD
+
+### Step 1 — Open Terminal / CMD
+
+### Step 2 — Move to Project Folder
+
+```bash id="a1"
+cd "C:\Users\anish\OneDrive\Desktop\Project Management Tool\CodeAlpha_ProjectManagementTool"
+```
+
+### Step 3 — Install Required Dependencies
+
+```bash id="a2"
 npm install
-### 4️⃣ Run the Project
-npm start
+```
+
+### Step 4 — Start the Backend Server
+
+```bash id="a3"
+node server.js
+```
+
+### Step 5 — Open the Project in Browser
+
+```bash id="a4"
+http://localhost:3002
+```
+
+---
+
 
 ### 👩‍💻 Author
 
